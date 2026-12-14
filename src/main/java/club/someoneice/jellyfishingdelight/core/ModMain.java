@@ -13,7 +13,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public final class ModMain {
   public static final String MODID = "jellyfishingdelight";
 
-  public ModMain(FMLJavaModLoadingContext context) {
+  public ModMain(final FMLJavaModLoadingContext context) {
     final IEventBus modEventBus = context.getModEventBus();
 
     TileList.TILES.register(modEventBus);
@@ -25,20 +25,20 @@ public final class ModMain {
   }
 
   @SubscribeEvent
-  public void clientEvent(FMLClientSetupEvent event) {
+  public void clientEvent(final FMLClientSetupEvent event) {
     event.enqueueWork(() -> {
       ItemBlockRenderTypes.setRenderLayer(BlockList.FISH_TANK.get(), RenderType.cutout());
-      ItemBlockRenderTypes.setRenderLayer(BlockList.CHILDREN_KRABBY_PATTY.get(),
-        RenderType.cutout());
+      ItemBlockRenderTypes.setRenderLayer(
+          BlockList.CHILDREN_KRABBY_PATTY.get(), RenderType.cutout());
       ItemBlockRenderTypes.setRenderLayer(BlockList.KRABBY_PATTY.get(), RenderType.cutout());
       ItemBlockRenderTypes.setRenderLayer(BlockList.JELLY_KRABBY_PATTY.get(), RenderType.cutout());
-      ItemBlockRenderTypes.setRenderLayer(BlockList.BLUE_JELLY_KRABBY_PATTY.get(),
-        RenderType.cutout());
+      ItemBlockRenderTypes.setRenderLayer(
+          BlockList.BLUE_JELLY_KRABBY_PATTY.get(), RenderType.cutout());
     });
   }
 
   @SubscribeEvent
-  public void clientRender(EntityRenderersEvent.RegisterRenderers event) {
+  public void clientRender(final EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(TileList.GRILL.get(), GrillRender::new);
   }
 }

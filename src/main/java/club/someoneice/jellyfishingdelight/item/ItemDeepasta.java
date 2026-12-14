@@ -8,13 +8,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public final class Deepasta extends Item {
-  public Deepasta() {
-    super(new Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.2f).build()));
+public final class ItemDeepasta extends Item {
+  public ItemDeepasta() {
+    super(
+        new Properties()
+            .food(new FoodProperties.Builder().nutrition(4).saturationMod(0.2f).build()));
   }
 
   @Override
-  public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
+  public ItemStack finishUsingItem(
+      final ItemStack stack, final Level level, final LivingEntity livingEntity) {
     if (level.isClientSide()) {
       return super.finishUsingItem(stack, level, livingEntity);
     }

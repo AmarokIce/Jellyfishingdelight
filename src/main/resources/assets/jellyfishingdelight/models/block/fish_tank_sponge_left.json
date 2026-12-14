@@ -1,14 +1,14 @@
 {
-  "format_version": "1.21.6",
+  "format_version": "1.9.0",
   "credit": "Made with Blockbench",
   "texture_size": [
     64,
     64
   ],
   "textures": {
-    "0": "jellyfishingdelight:block/fish_tank_sb",
+    "0": "jellyfishingdelight:block/fish_tank_sponge",
     "4": "jellyfishingdelight:block/fish_tank_bamboo",
-    "particle": "jellyfishingdelight:block/fish_tank_sb"
+    "particle": "jellyfishingdelight:block/fish_tank_sponge"
   },
   "elements": [
     {
@@ -115,15 +115,6 @@
             0,
             0,
             3.5
-          ],
-          "texture": "#4"
-        },
-        "west": {
-          "uv": [
-            8,
-            3.5,
-            12,
-            7
           ],
           "texture": "#4"
         },
@@ -748,15 +739,6 @@
           ],
           "texture": "#4"
         },
-        "south": {
-          "uv": [
-            4,
-            3.5,
-            8,
-            7
-          ],
-          "texture": "#4"
-        },
         "west": {
           "uv": [
             0,
@@ -834,15 +816,6 @@
           ],
           "texture": "#4"
         },
-        "west": {
-          "uv": [
-            11,
-            11.25,
-            11.25,
-            11.75
-          ],
-          "texture": "#4"
-        },
         "up": {
           "uv": [
             12,
@@ -911,15 +884,6 @@
           ],
           "texture": "#4"
         },
-        "west": {
-          "uv": [
-            11,
-            11.25,
-            11.25,
-            11.75
-          ],
-          "texture": "#4"
-        },
         "up": {
           "uv": [
             12,
@@ -961,15 +925,6 @@
         ]
       },
       "faces": {
-        "north": {
-          "uv": [
-            0,
-            3.5,
-            4,
-            7
-          ],
-          "texture": "#4"
-        },
         "east": {
           "uv": [
             0,
@@ -1059,15 +1014,6 @@
         "south": {
           "uv": [
             6,
-            0,
-            8,
-            8
-          ],
-          "texture": "#0"
-        },
-        "west": {
-          "uv": [
-            4,
             0,
             8,
             8
@@ -1174,15 +1120,6 @@
           ],
           "texture": "#0"
         },
-        "west": {
-          "uv": [
-            2,
-            2,
-            3,
-            5
-          ],
-          "texture": "#0"
-        },
         "up": {
           "uv": [
             10,
@@ -1239,15 +1176,6 @@
             10.5,
             0,
             11
-          ],
-          "texture": "#4"
-        },
-        "west": {
-          "uv": [
-            11,
-            11.25,
-            11.25,
-            11.75
           ],
           "texture": "#4"
         },
@@ -1319,15 +1247,6 @@
           ],
           "texture": "#4"
         },
-        "west": {
-          "uv": [
-            11,
-            11.25,
-            11.25,
-            11.75
-          ],
-          "texture": "#4"
-        },
         "up": {
           "uv": [
             8,
@@ -1357,6 +1276,7 @@
         0,
         0
       ],
+      "scope": 0,
       "color": 0,
       "children": [
         0,

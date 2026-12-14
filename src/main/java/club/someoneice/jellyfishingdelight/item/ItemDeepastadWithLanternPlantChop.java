@@ -11,18 +11,17 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
-public final class DeepastadWithLanternPlantChop extends Item {
-  public DeepastadWithLanternPlantChop() {
-    super(new Properties()
-      .food(new FoodProperties.Builder()
-        .nutrition(10)
-        .saturationMod(0.8f)
-        .build())
-      .craftRemainder(Items.BOWL));
+public final class ItemDeepastadWithLanternPlantChop extends Item {
+  public ItemDeepastadWithLanternPlantChop() {
+    super(
+        new Properties()
+            .food(new FoodProperties.Builder().nutrition(10).saturationMod(0.8f).build())
+            .craftRemainder(Items.BOWL));
   }
 
   @Override
-  public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
+  public ItemStack finishUsingItem(
+      final ItemStack stack, final Level level, final LivingEntity livingEntity) {
     if (level.isClientSide()) {
       return super.finishUsingItem(stack, level, livingEntity);
     }
@@ -31,11 +30,14 @@ public final class DeepastadWithLanternPlantChop extends Item {
       livingEntity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 20));
     }
 
-    if (livingEntity instanceof Player player) {
-      if (!player.addItem(new ItemStack(Items.BOWL))) {
-        level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(),
-          new ItemStack(Items.BOWL)));
-      }
+    if (!(livingEntity instanceof final Player player)) {
+      return super.finishUsingItem(stack, level, livingEntity);
+    }
+
+    if (!player.addItem(new ItemStack(Items.BOWL))) {
+      level.addFreshEntity(
+          new ItemEntity(
+              level, player.getX(), player.getY(), player.getZ(), new ItemStack(Items.BOWL)));
     }
 
     return super.finishUsingItem(stack, level, livingEntity);

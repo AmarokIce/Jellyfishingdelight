@@ -1,6 +1,8 @@
 package club.someoneice.jellyfishingdelight.mixin;
 
 import club.someoneice.jellyfishingdelight.core.BlockList;
+import java.util.Objects;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -22,33 +24,30 @@ import vectorwing.farmersdelight.common.block.entity.SkilletBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
-import java.util.Objects;
-import java.util.Optional;
-
 @Mixin(SkilletBlockEntity.class)
 public abstract class SkilletMixin {
   @Shadow(remap = false)
   private int cookingTime;
+
   @Shadow(remap = false)
   private int cookingTimeTotal;
+
   @Shadow(remap = false)
   private int fireAspectLevel;
 
-  @Shadow(remap = false)
-  protected abstract Optional<CampfireCookingRecipe> getMatchingRecipe(Container recipeWrapper);
-
-  @Shadow(remap = false)
-  protected abstract void cookAndOutputItems(ItemStack cookingStack, Level level);
-
   @Inject(method = "cookingTick", at = @At("HEAD"), remap = false, cancellable = true)
-  private static void reCookingTick(Level level, BlockPos pos, BlockState state,
-                                    SkilletBlockEntity thiz, CallbackInfo ci) {
-    var world = thiz.getLevel();
-    var opt = thiz.getBlockState().getOptionalValue(SkilletBlock.WATERLOGGED);
+  private static void reCookingTick(
+      final Level level,
+      final BlockPos pos,
+      final BlockState state,
+      final SkilletBlockEntity thiz,
+      final CallbackInfo ci) {
+    final var world = thiz.getLevel();
+    final var opt = thiz.getBlockState().getOptionalValue(SkilletBlock.WATERLOGGED);
     if (Objects.isNull(world)
-      || opt.isEmpty()
-      || !opt.get()
-      || !world.getBlockState(thiz.getBlockPos().below()).is(BlockList.GRILL.get())) {
+        || opt.isEmpty()
+        || !opt.get()
+        || !world.getBlockState(thiz.getBlockPos().below()).is(BlockList.GRILL.get())) {
       return;
     }
 
@@ -56,9 +55,15 @@ public abstract class SkilletMixin {
     ci.cancel();
   }
 
+  @Shadow(remap = false)
+  protected abstract Optional<CampfireCookingRecipe> getMatchingRecipe(Container recipeWrapper);
+
+  @Shadow(remap = false)
+  protected abstract void cookAndOutputItems(ItemStack cookingStack, Level level);
+
   @Unique
-  private void jellyfishingdelight$cookingTimeIn(SkilletBlockEntity thiz) {
-    ItemStack cookingStack = thiz.getStoredStack();
+  private void jellyfishingdelight$cookingTimeIn(final SkilletBlockEntity thiz) {
+    final ItemStack cookingStack = thiz.getStoredStack();
     if (cookingStack.isEmpty()) {
       this.cookingTime = 0;
     } else {
@@ -67,39 +72,44 @@ public abstract class SkilletMixin {
   }
 
   @Inject(method = "addItemToCook", at = @At("HEAD"), remap = false, cancellable = true)
-  public void reAddItemToCook(ItemStack addedStack, final Player player,
-                              final CallbackInfoReturnable<ItemStack> cir) {
-    SkilletBlockEntity thiz = (SkilletBlockEntity) (Object) this;
+  public void reAddItemToCook(
+      final ItemStack addedStack,
+      final Player player,
+      final CallbackInfoReturnable<ItemStack> cir) {
+    final SkilletBlockEntity thiz = (SkilletBlockEntity) (Object) this;
 
-    var opt = thiz.getBlockState().getOptionalValue(SkilletBlock.WATERLOGGED);
+    final var opt = thiz.getBlockState().getOptionalValue(SkilletBlock.WATERLOGGED);
 
-    var world = thiz.getLevel();
+    final var world = thiz.getLevel();
     if (Objects.isNull(world)
-      || opt.isEmpty()
-      || !opt.get()
-      || !world.getBlockState(thiz.getBlockPos().below()).is(BlockList.GRILL.get())) {
+        || opt.isEmpty()
+        || !opt.get()
+        || !world.getBlockState(thiz.getBlockPos().below()).is(BlockList.GRILL.get())) {
       return;
     }
 
-    Optional<CampfireCookingRecipe> recipe =
-      this.getMatchingRecipe(new SimpleContainer(addedStack));
+    final Optional<CampfireCookingRecipe> recipe =
+        this.getMatchingRecipe(new SimpleContainer(addedStack));
     if (recipe.isEmpty()) {
       player.displayClientMessage(TextUtils.getTranslation("block.skillet.invalid_item"), true);
       cir.setReturnValue(addedStack);
     }
 
-    this.cookingTimeTotal = SkilletBlock.getSkilletCookingTime(recipe.get().getCookingTime(),
-      this.fireAspectLevel);
-    ItemStack itemIn = thiz.getStoredStack();
+    this.cookingTimeTotal =
+        SkilletBlock.getSkilletCookingTime(recipe.get().getCookingTime(), this.fireAspectLevel);
+    final ItemStack itemIn = thiz.getStoredStack();
     if (itemIn.isEmpty()) {
       thiz.getInventory().insertItem(0, addedStack.copy(), false);
       addedStack.setCount(0);
-      world.playSound(null,
-        thiz.getBlockPos().getX() + 0.5F,
-        thiz.getBlockPos().getY() + 0.5F,
-        thiz.getBlockPos().getZ() + 0.5F,
-        ModSounds.BLOCK_SKILLET_ADD_FOOD.get(),
-        SoundSource.BLOCKS, 0.8F, 1.0F);
+      world.playSound(
+          null,
+          thiz.getBlockPos().getX() + 0.5F,
+          thiz.getBlockPos().getY() + 0.5F,
+          thiz.getBlockPos().getZ() + 0.5F,
+          ModSounds.BLOCK_SKILLET_ADD_FOOD.get(),
+          SoundSource.BLOCKS,
+          0.8F,
+          1.0F);
     }
 
     if (!ItemStack.matches(itemIn, addedStack) || itemIn.getCount() >= itemIn.getMaxStackSize()) {

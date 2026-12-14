@@ -3,6 +3,10 @@ package club.someoneice.jellyfishingdelight.core;
 import blueduck.jellyfishing.registry.ModBlocks;
 import blueduck.jellyfishing.registry.ModItems;
 import com.google.common.collect.ImmutableList;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -28,23 +32,31 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
-import java.util.Map;
-import java.util.Objects;
-import java.util.function.Supplier;
-
 @Mod.EventBusSubscriber
 public final class ModEvent {
-  private static final Direction[] ROUND = {Direction.NORTH, Direction.SOUTH, Direction.EAST,
-    Direction.WEST};
-  private static final ImmutableList<Supplier<Block>> CORAL_PLANTS = ImmutableList.of(
-    ModBlocks.CORAL_PLANT, ModBlocks.TUBE_PLANT, ModBlocks.LANTERN_PLANT, ModBlocks.DEEP_SPROUT
-  );
+  private static final Direction[] ROUND = {
+    Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST
+  };
+  private static final ImmutableList<Supplier<Block>> CORAL_PLANTS =
+      ImmutableList.of(
+          ModBlocks.CORAL_PLANT,
+          ModBlocks.TUBE_PLANT,
+          ModBlocks.LANTERN_PLANT,
+          ModBlocks.DEEP_SPROUT);
+  private static final Map<Supplier<Item>, Supplier<Block>> krabbyPattyItems =
+      Map.of(
+          ModItems.KRABBY_PATTY, BlockList.KRABBY_PATTY,
+          ItemList.JELLY_KRABBY_PATTY, BlockList.JELLY_KRABBY_PATTY,
+          ItemList.BLUE_JELLY_KRABBY_PATTY, BlockList.BLUE_JELLY_KRABBY_PATTY,
+          ItemList.CHILDREN_KRABBY_PATTY, BlockList.CHILDREN_KRABBY_PATTY);
 
   @SuppressWarnings("deprecation")
-  private static void setPlant(final Level world, final BlockPos pos, final Block block,
-                               final ItemStack item,
-                               final boolean isCreative) {
+  private static void setPlant(
+      final Level world,
+      final BlockPos pos,
+      final Block block,
+      final ItemStack item,
+      final boolean isCreative) {
     if (world.isClientSide()) {
       return;
     }
@@ -57,38 +69,38 @@ public final class ModEvent {
       item.shrink(1);
     }
 
-    Arrays.stream(ROUND).forEach(it -> {
-      var nPos = pos.relative(it);
-      if (!world.getFluidState(nPos).is(FluidTags.WATER)) {
-        return;
-      }
+    Arrays.stream(ROUND)
+        .forEach(it -> {
+          final var nPos = pos.relative(it);
+          if (!world.getFluidState(nPos).is(FluidTags.WATER)) {
+            return;
+          }
 
-      if (!block.canSurvive(world.getBlockState(nPos), world, nPos)) {
-        return;
-      }
+          if (!block.canSurvive(world.getBlockState(nPos), world, nPos)) {
+            return;
+          }
 
-      if (world.getRandom().nextDouble() > 0.3) {
-        return;
-      }
+          if (world.getRandom().nextDouble() > 0.3) {
+            return;
+          }
 
-      world.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, nPos, 0);
-      var state = block.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true);
-      world.setBlockAndUpdate(nPos, state);
-    });
+          world.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, nPos, 0);
+          final var state =
+              block.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true);
+          world.setBlockAndUpdate(nPos, state);
+        });
 
     BoneMealItem.addGrowthParticles(world, pos, 15);
   }
 
-  private static final Map<Supplier<Item>, Supplier<Block>> krabbyPattyItems = Map.of(
-    ModItems.KRABBY_PATTY, BlockList.KRABBY_PATTY,
-    ItemList.JELLY_KRABBY_PATTY, BlockList.JELLY_KRABBY_PATTY,
-    ItemList.BLUE_JELLY_KRABBY_PATTY, BlockList.BLUE_JELLY_KRABBY_PATTY,
-    ItemList.CHILDREN_KRABBY_PATTY, BlockList.CHILDREN_KRABBY_PATTY
-  );
-
-  private static void putKrabbyPatty(final Level world, final BlockPos pos, final Player player,
-                                     final ItemStack item, @Nullable final Direction face,
-                                     final InteractionHand hand, final BlockHitResult hit) {
+  private static void putKrabbyPatty(
+      final Level world,
+      final BlockPos pos,
+      final Player player,
+      final ItemStack item,
+      @Nullable final Direction face,
+      final InteractionHand hand,
+      final BlockHitResult hit) {
     if (world.isClientSide() || Objects.isNull(face)) {
       return;
     }
@@ -101,10 +113,8 @@ public final class ModEvent {
       return;
     }
 
-    final var krabbyPattyBlock = krabbyPattyItems.keySet().stream()
-      .filter(it -> item.is(it.get()))
-      .findFirst()
-      .orElse(null);
+    final var krabbyPattyBlock =
+        krabbyPattyItems.keySet().stream().filter(it -> item.is(it.get())).findFirst().orElse(null);
 
     if (Objects.isNull(krabbyPattyBlock)) {
       return;
@@ -116,35 +126,32 @@ public final class ModEvent {
       return;
     }
 
-    final BlockState state = block.getStateForPlacement(
-      new BlockPlaceContext(player, hand, item, hit));
-    var posIn = !world.getBlockState(pos).canBeReplaced()
-      ? pos.relative(face)
-      : pos;
+    final BlockState state =
+        block.getStateForPlacement(new BlockPlaceContext(player, hand, item, hit));
+    final var posIn = !world.getBlockState(pos).canBeReplaced() ? pos.relative(face) : pos;
     if (Objects.isNull(state)
-      || !world.getBlockState(posIn).canBeReplaced()
-      || !world.setBlock(posIn, state, 11)) {
+        || !world.getBlockState(posIn).canBeReplaced()
+        || !world.setBlock(posIn, state, 11)) {
       return;
     }
 
-    SoundType soundtype = state.getSoundType(world, posIn, player);
+    final SoundType soundtype = state.getSoundType(world, posIn, player);
     world.playSound(
-      player,
-      posIn,
-      state.getSoundType(world, posIn, player).getPlaceSound(),
-      SoundSource.BLOCKS,
-      (soundtype.getVolume() + 1.0F) / 2.0F,
-      soundtype.getPitch() * 0.8F);
-    world.gameEvent(GameEvent.BLOCK_PLACE, posIn,
-      GameEvent.Context.of(player, state));
+        player,
+        posIn,
+        state.getSoundType(world, posIn, player).getPlaceSound(),
+        SoundSource.BLOCKS,
+        (soundtype.getVolume() + 1.0F) / 2.0F,
+        soundtype.getPitch() * 0.8F);
+    world.gameEvent(GameEvent.BLOCK_PLACE, posIn, GameEvent.Context.of(player, state));
 
     if (!player.getAbilities().instabuild) {
       item.shrink(1);
     }
   }
 
-  private static void useBoneMeal(final Level world, final BlockPos pos, final ItemStack item,
-                                  final Player player) {
+  private static void useBoneMeal(
+      final Level world, final BlockPos pos, final ItemStack item, final Player player) {
     if (!item.is(Items.BONE_MEAL)) {
       return;
     }
@@ -153,16 +160,21 @@ public final class ModEvent {
     if (state.is(ModBlocks.TALL_LANTERN_PLANT.get())) {
       BoneMealItem.addGrowthParticles(world, pos, 15);
       world.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 0);
-      world.addFreshEntity(new ItemEntity(world, pos.getX(), pos.getY(), pos.getZ(),
-        ModBlocks.TALL_LANTERN_PLANT.get().asItem().getDefaultInstance()));
+      world.addFreshEntity(
+          new ItemEntity(
+              world,
+              pos.getX(),
+              pos.getY(),
+              pos.getZ(),
+              ModBlocks.TALL_LANTERN_PLANT.get().asItem().getDefaultInstance()));
       return;
     }
 
     CORAL_PLANTS.stream()
-      .map(Supplier::get)
-      .filter(state::is)
-      .findFirst()
-      .ifPresent(it -> setPlant(world, pos, it, item, player.isCreative()));
+        .map(Supplier::get)
+        .filter(state::is)
+        .findFirst()
+        .ifPresent(it -> setPlant(world, pos, it, item, player.isCreative()));
   }
 
   @SubscribeEvent

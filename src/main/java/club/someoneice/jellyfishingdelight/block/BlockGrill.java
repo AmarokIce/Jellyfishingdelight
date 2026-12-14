@@ -1,6 +1,8 @@
 package club.someoneice.jellyfishingdelight.block;
 
 import club.someoneice.jellyfishingdelight.core.TileList;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -23,26 +25,28 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @SuppressWarnings("all")
-public final class Grill extends BaseEntityBlock {
+public final class BlockGrill extends BaseEntityBlock {
   public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-  public Grill() {
+  public BlockGrill() {
     super(Properties.copy(Blocks.IRON_BLOCK).strength(0.2f).requiresCorrectToolForDrops());
     this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH));
   }
 
   @Override
-  public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
-                               InteractionHand pHand, BlockHitResult pHit) {
+  public InteractionResult use(
+      BlockState pState,
+      Level pLevel,
+      BlockPos pPos,
+      Player pPlayer,
+      InteractionHand pHand,
+      BlockHitResult pHit) {
     if (pLevel.isClientSide()) {
       return InteractionResult.SUCCESS;
     }
 
-    if (!(pLevel.getBlockEntity(pPos) instanceof GrillTile tile)) {
+    if (!(pLevel.getBlockEntity(pPos) instanceof TileGrill tile)) {
       return InteractionResult.CONSUME;
     }
 
@@ -55,9 +59,14 @@ public final class Grill extends BaseEntityBlock {
   }
 
   @Override
-  public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
-                                     boolean willHarvest, FluidState fluid) {
-    if (level.getBlockEntity(pos) instanceof GrillTile tile) {
+  public boolean onDestroyedByPlayer(
+      BlockState state,
+      Level level,
+      BlockPos pos,
+      Player player,
+      boolean willHarvest,
+      FluidState fluid) {
+    if (level.getBlockEntity(pos) instanceof TileGrill tile) {
       List<ItemStack> drops = new ArrayList<>();
       for (int i = 0; i < tile.container.getSlots(); i++) {
         drops.add(tile.container.extractItem(i, 1, false).copyAndClear());
@@ -69,9 +78,9 @@ public final class Grill extends BaseEntityBlock {
         }
       }
       drops.stream()
-        .map(it -> new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-          it))
-        .forEach(level::addFreshEntity);
+          .map(
+              it -> new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, it))
+          .forEach(level::addFreshEntity);
     }
 
     return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
@@ -79,20 +88,19 @@ public final class Grill extends BaseEntityBlock {
 
   @Override
   public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
-    return new GrillTile(blockPos, blockState);
+    return new TileGrill(blockPos, blockState);
   }
 
   @Override
-  public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel,
-                                                                          BlockState pState,
-                                                                          BlockEntityType<T> pBlockEntityType) {
-    return createTickerHelper(pBlockEntityType, TileList.GRILL.get(), GrillTile::cookingTick);
+  public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+      Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) {
+    return createTickerHelper(pBlockEntityType, TileList.GRILL.get(), TileGrill::cookingTick);
   }
 
   @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
-    return this.defaultBlockState().setValue(FACING,
-      context.getHorizontalDirection().getOpposite());
+    return this.defaultBlockState()
+        .setValue(FACING, context.getHorizontalDirection().getOpposite());
   }
 
   @Override

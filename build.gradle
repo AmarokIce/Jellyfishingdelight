@@ -14,6 +14,14 @@ base {
   archivesName = mod_id
 }
 
+configurations {
+  localRuntime {
+    canBeConsumed = false
+    canBeResolved = false
+  }
+  runtimeClasspath.extendsFrom localRuntime
+}
+
 mixin {
   add sourceSets.main, "jellyfishingdelight.refmap.json"
 }
@@ -30,10 +38,12 @@ minecraft {
     client {
       workingDirectory project.file('run')
       arg '-mixin.config=jellyfishingdelight.mixins.json'
+      args '--username', 'someoneice'
 
       property 'forge.logging.markers', 'REGISTRIES'
       property 'forge.logging.console.level', 'debug'
       property 'forge.enabledGameTestNamespaces', mod_id
+
 
       mods {
         "${mod_id}" {
@@ -112,12 +122,13 @@ repositories {
     name = "ModMaven"
     url = "https://modmaven.dev"
   }
+  maven { url = "https://maven.blamejared.com/" }
 }
 
 dependencies {
   minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-  implementation fg.deobf("curse.maven:farmers-delight-398521:5962797")
+  implementation fg.deobf("curse.maven:farmers-delight-398521:8765179")
 
   implementation fg.deobf("curse.maven:blueprint-382216:6408581")
   implementation fg.deobf("curse.maven:jellyfishing-397703:7000303")
@@ -126,6 +137,10 @@ dependencies {
   implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.2.0")) {
     jarJar.ranged(it, "[0.2.0,)")
   }
+
+//  compileOnly("mezz.jei:jei-${minecraft_version}-forge-api:15.75.0.244")
+//
+//  localRuntime fg.deobf("mezz.jei:jei-${minecraft_version}-forge:15.75.0.244")
 
   annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
 }
