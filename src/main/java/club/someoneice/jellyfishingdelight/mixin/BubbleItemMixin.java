@@ -19,8 +19,6 @@ public abstract class BubbleItemMixin implements IForgeItem {
     }
 
     itemStack.setDamageValue(itemStack.getDamageValue() + 1);
-    return itemStack.getDamageValue() >= itemStack.getMaxDamage()
-        ? ItemStack.EMPTY
-        : itemStack.copy();
+    return itemStack.getDamageValue() >= itemStack.getMaxDamage() ? ItemStack.EMPTY : itemStack.copy();
   }
 }

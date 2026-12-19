@@ -32,16 +32,12 @@ public final class BlockChildrenKrabbyPatty extends Block implements SimpleWater
 
   public BlockChildrenKrabbyPatty() {
     super(Properties.copy(Blocks.CAKE).noOcclusion().strength(0.1f));
-    this.registerDefaultState(
-        this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
+    this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
   }
 
   @Override
   public VoxelShape getShape(
-      final BlockState state,
-      final BlockGetter world,
-      final BlockPos pos,
-      final CollisionContext context) {
+      final BlockState state, final BlockGetter world, final BlockPos pos, final CollisionContext context) {
     return BOX;
   }
 
@@ -75,8 +71,7 @@ public final class BlockChildrenKrabbyPatty extends Block implements SimpleWater
   }
 
   @Override
-  protected void createBlockStateDefinition(
-      final StateDefinition.Builder<Block, BlockState> builder) {
+  protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
     builder.add(FACING, WATERLOGGED);
   }

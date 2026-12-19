@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "jellyfishing:pineapple"
+    }
+  ],
+  "result": [
+    {
+      "item": "jellyfishingdelight:pineapple_slices",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

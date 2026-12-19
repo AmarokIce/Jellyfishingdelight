@@ -4,7 +4,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "jellyfishing:pineapple"
+      "tag": "forge:pineapples"
     },
     {
       "item": "minecraft:wheat"

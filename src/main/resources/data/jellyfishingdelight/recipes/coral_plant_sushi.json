@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "jellyfishingdelight:coral_plant"
+    },
+    {
+      "tag": "jellyfishingdelight:coral_plant"
+    },
+    {
+      "item": "farmersdelight:cooked_rice"
+    }
+  ],
+  "result": {
+    "item": "jellyfishingdelight:coral_plant_sushi"
+  }
+}

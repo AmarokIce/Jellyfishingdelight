@@ -1,0 +1,28 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "jellyfishingdelight:coral_plant"
+    },
+    {
+      "tag": "jellyfishing:jelly"
+    },
+    {
+      "tag": "jellyfishingdelight:algae"
+    },
+    {
+      "tag": "jellyfishingdelight:tube_plant"
+    },
+    {
+      "tag": "forge:pasta"
+    }
+  ],
+  "container": {
+    "item": "minecraft:bowl"
+  },
+  "result": {
+    "item": "jellyfishingdelight:croal_algae_pasta"
+  }
+}

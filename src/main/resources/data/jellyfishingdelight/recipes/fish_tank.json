@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "III",
-    "GGG",
+    "GWG",
     "III"
   ],
   "key": {
@@ -11,6 +11,9 @@
     },
     "G": {
       "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
     }
   },
   "result": {

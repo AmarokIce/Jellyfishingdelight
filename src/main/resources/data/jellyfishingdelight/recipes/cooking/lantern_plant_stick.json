@@ -4,7 +4,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "jellyfishing:lantern_plant"
+      "tag": "jellyfishingdelight:lantern_plant"
     }
   ],
   "container": {

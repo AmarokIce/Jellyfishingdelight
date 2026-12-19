@@ -1,0 +1,22 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "jellyfishingdelight:tube_plant"
+    },
+    {
+      "item": "farmersdelight:wheat_dough"
+    },
+    {
+      "tag": "jellyfishingdelight:algae"
+    },
+    {
+      "tag": "forge:raw_fishes/cod"
+    }
+  ],
+  "result": {
+    "item": "jellyfishing:tube_plant_wrap"
+  }
+}

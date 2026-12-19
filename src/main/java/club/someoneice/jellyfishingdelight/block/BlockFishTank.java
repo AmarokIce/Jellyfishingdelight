@@ -34,12 +34,10 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class BlockFishTank extends Block implements SimpleWaterloggedBlock {
-  public static final EnumProperty<TankType> TANK_TYPE =
-      EnumProperty.create("tank_type", TankType.class);
+  public static final EnumProperty<TankType> TANK_TYPE = EnumProperty.create("tank_type", TankType.class);
   public static final BooleanProperty LEFT = BooleanProperty.create("left");
   public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-  public static final DirectionProperty FACING =
-      DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
+  public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
 
   public static final VoxelShape BOTTOM = box(0, 0, 0, 16, 1, 16);
 
@@ -98,10 +96,8 @@ public final class BlockFishTank extends Block implements SimpleWaterloggedBlock
 
     final boolean waterLogger = state.getValue(WATERLOGGED);
 
-    final BlockState newState =
-        state.setValue(TANK_TYPE, tankType).setValue(WATERLOGGED, waterLogger);
-    final BlockState newNeighborState =
-        neighborState.setValue(TANK_TYPE, tankType).setValue(WATERLOGGED, waterLogger);
+    final BlockState newState = state.setValue(TANK_TYPE, tankType).setValue(WATERLOGGED, waterLogger);
+    final BlockState newNeighborState = neighborState.setValue(TANK_TYPE, tankType).setValue(WATERLOGGED, waterLogger);
 
     world.setBlock(blockPos, newState, 2);
     world.setBlock(neighborPos, newNeighborState, 2);
@@ -136,8 +132,7 @@ public final class BlockFishTank extends Block implements SimpleWaterloggedBlock
   public void destroy(final LevelAccessor pLevel, final BlockPos pPos, final BlockState pState) {
     final var flag = pState.getValue(LEFT);
     final Direction facing = pState.getValue(FACING);
-    final var neighborPos =
-        pPos.relative(flag ? facing.getCounterClockWise() : facing.getClockWise());
+    final var neighborPos = pPos.relative(flag ? facing.getCounterClockWise() : facing.getClockWise());
     final BlockState neighborState = pLevel.getBlockState(neighborPos);
     if (neighborState.getBlock() instanceof BlockFishTank) {
       pLevel.removeBlock(neighborPos, false);
@@ -155,17 +150,15 @@ public final class BlockFishTank extends Block implements SimpleWaterloggedBlock
 
   @Override
   public BlockState getStateForPlacement(final BlockPlaceContext context) {
-    final var fluid = context.getLevel().getFluidState(context.getClickedPos());
     return this.defaultBlockState()
         .setValue(FACING, context.getHorizontalDirection().getOpposite())
         .setValue(LEFT, true)
         .setValue(TANK_TYPE, TankType.COMMON)
-        .setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
+        .setValue(WATERLOGGED, true);
   }
 
   @Override
-  protected void createBlockStateDefinition(
-      final StateDefinition.Builder<Block, BlockState> builder) {
+  protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
     builder.add(FACING, TANK_TYPE, LEFT, WATERLOGGED);
   }
@@ -187,14 +180,10 @@ public final class BlockFishTank extends Block implements SimpleWaterloggedBlock
 
   @Override
   public VoxelShape getShape(
-      final BlockState pState,
-      final BlockGetter pLevel,
-      final BlockPos pPos,
-      final CollisionContext pContext) {
+      final BlockState pState, final BlockGetter pLevel, final BlockPos pPos, final CollisionContext pContext) {
     final Direction facing = pState.getValue(FACING);
     final int faceCutout =
-        (pState.getValue(LEFT) ? facing.getCounterClockWise() : facing.getClockWise())
-            .get2DDataValue();
+        (pState.getValue(LEFT) ? facing.getCounterClockWise() : facing.getClockWise()).get2DDataValue();
 
     var copyOn = Arrays.copyOf(BOX, BOX.length);
     copyOn[faceCutout] = null;

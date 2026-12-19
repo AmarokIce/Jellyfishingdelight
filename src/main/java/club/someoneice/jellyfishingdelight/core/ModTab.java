@@ -19,7 +19,6 @@ public final class ModTab {
               CreativeModeTab.builder()
                   .title(Component.translatable("item_group." + ModMain.MODID))
                   .icon(() -> new ItemStack(ItemList.PINEAPPLE_SODA.get()))
-                  .displayItems((params, output) ->
-                      ItemList.ITEMS.getEntries().forEach(it -> output.accept(it.get())))
+                  .displayItems((params, output) -> ItemList.ITEMS.getEntries().forEach(it -> output.accept(it.get())))
                   .build());
 }

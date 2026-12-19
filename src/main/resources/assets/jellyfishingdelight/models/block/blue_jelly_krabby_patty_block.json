@@ -2,7 +2,8 @@
   "format_version": "1.9.0",
   "credit": "Made with Blockbench",
   "textures": {
-    "2": "jellyfishingdelight:block/blue_jelly_krabby_patty_block"
+    "2": "jellyfishingdelight:block/blue_jelly_krabby_patty_block",
+    "particle": "jellyfishingdelight:block/blue_jelly_krabby_patty_block"
   },
   "elements": [
     {

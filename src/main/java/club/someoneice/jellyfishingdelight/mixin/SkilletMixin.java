@@ -73,9 +73,7 @@ public abstract class SkilletMixin {
 
   @Inject(method = "addItemToCook", at = @At("HEAD"), remap = false, cancellable = true)
   public void reAddItemToCook(
-      final ItemStack addedStack,
-      final Player player,
-      final CallbackInfoReturnable<ItemStack> cir) {
+      final ItemStack addedStack, final Player player, final CallbackInfoReturnable<ItemStack> cir) {
     final SkilletBlockEntity thiz = (SkilletBlockEntity) (Object) this;
 
     final var opt = thiz.getBlockState().getOptionalValue(SkilletBlock.WATERLOGGED);
@@ -88,15 +86,13 @@ public abstract class SkilletMixin {
       return;
     }
 
-    final Optional<CampfireCookingRecipe> recipe =
-        this.getMatchingRecipe(new SimpleContainer(addedStack));
+    final Optional<CampfireCookingRecipe> recipe = this.getMatchingRecipe(new SimpleContainer(addedStack));
     if (recipe.isEmpty()) {
       player.displayClientMessage(TextUtils.getTranslation("block.skillet.invalid_item"), true);
       cir.setReturnValue(addedStack);
     }
 
-    this.cookingTimeTotal =
-        SkilletBlock.getSkilletCookingTime(recipe.get().getCookingTime(), this.fireAspectLevel);
+    this.cookingTimeTotal = SkilletBlock.getSkilletCookingTime(recipe.get().getCookingTime(), this.fireAspectLevel);
     final ItemStack itemIn = thiz.getStoredStack();
     if (itemIn.isEmpty()) {
       thiz.getInventory().insertItem(0, addedStack.copy(), false);

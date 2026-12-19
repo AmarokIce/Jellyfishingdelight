@@ -20,8 +20,7 @@ public final class ItemDeepastadWithLanternPlantChop extends Item {
   }
 
   @Override
-  public ItemStack finishUsingItem(
-      final ItemStack stack, final Level level, final LivingEntity livingEntity) {
+  public ItemStack finishUsingItem(final ItemStack stack, final Level level, final LivingEntity livingEntity) {
     if (level.isClientSide()) {
       return super.finishUsingItem(stack, level, livingEntity);
     }
@@ -36,8 +35,7 @@ public final class ItemDeepastadWithLanternPlantChop extends Item {
 
     if (!player.addItem(new ItemStack(Items.BOWL))) {
       level.addFreshEntity(
-          new ItemEntity(
-              level, player.getX(), player.getY(), player.getZ(), new ItemStack(Items.BOWL)));
+          new ItemEntity(level, player.getX(), player.getY(), player.getZ(), new ItemStack(Items.BOWL)));
     }
 
     return super.finishUsingItem(stack, level, livingEntity);

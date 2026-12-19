@@ -9,8 +9,16 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class ItemFishTank extends BlockItem {
+  private final BlockFishTank.TankType type;
+
   public ItemFishTank() {
     super(BlockList.FISH_TANK.get(), new Properties());
+    this.type = BlockFishTank.TankType.COMMON;
+  }
+
+  public ItemFishTank(final BlockFishTank.TankType type) {
+    super(BlockList.FISH_TANK.get(), new Properties());
+    this.type = type;
   }
 
   @Override
@@ -24,5 +32,10 @@ public final class ItemFishTank extends BlockItem {
     final BlockPos neighborPos = pos.relative(facing.getCounterClockWise());
 
     return pContext.getLevel().getBlockState(neighborPos).canBeReplaced();
+  }
+
+  @Override
+  protected boolean placeBlock(final BlockPlaceContext pContext, final BlockState pState) {
+    return super.placeBlock(pContext, pState.setValue(BlockFishTank.TANK_TYPE, this.type));
   }
 }

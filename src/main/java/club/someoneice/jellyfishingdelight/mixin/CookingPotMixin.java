@@ -29,9 +29,7 @@ public abstract class CookingPotMixin {
 
   @Inject(method = "processCooking", at = @At("HEAD"), remap = false, cancellable = true)
   private void reProcessCooking(
-      final CookingPotRecipe recipe,
-      final CookingPotBlockEntity thiz,
-      final CallbackInfoReturnable<Boolean> cir) {
+      final CookingPotRecipe recipe, final CookingPotBlockEntity thiz, final CallbackInfoReturnable<Boolean> cir) {
     final var world = thiz.getLevel();
     final var opt = thiz.getBlockState().getOptionalValue(CookingPotBlock.WATERLOGGED);
     if (Objects.isNull(world)
@@ -66,11 +64,9 @@ public abstract class CookingPotMixin {
       final ItemStack slotStack = thiz.getInventory().getStackInSlot(i);
       if (slotStack.hasCraftingRemainingItem()) {
         this.ejectIngredientRemainder(slotStack.getCraftingRemainingItem());
-      } else if (CookingPotBlockEntity.INGREDIENT_REMAINDER_OVERRIDES.containsKey(
-          slotStack.getItem())) {
+      } else if (CookingPotBlockEntity.INGREDIENT_REMAINDER_OVERRIDES.containsKey(slotStack.getItem())) {
         this.ejectIngredientRemainder(
-            (CookingPotBlockEntity.INGREDIENT_REMAINDER_OVERRIDES.get(slotStack.getItem()))
-                .getDefaultInstance());
+            (CookingPotBlockEntity.INGREDIENT_REMAINDER_OVERRIDES.get(slotStack.getItem())).getDefaultInstance());
       }
 
       if (!slotStack.isEmpty()) {

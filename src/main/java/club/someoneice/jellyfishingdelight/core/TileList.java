@@ -11,7 +11,5 @@ public final class TileList {
       DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ModMain.MODID);
 
   public static final RegistryObject<BlockEntityType<TileGrill>> GRILL =
-      TILES.register(
-          "grill",
-          () -> BlockEntityType.Builder.of(TileGrill::new, BlockList.GRILL.get()).build(null));
+      TILES.register("grill", () -> BlockEntityType.Builder.of(TileGrill::new, BlockList.GRILL.get()).build(null));
 }

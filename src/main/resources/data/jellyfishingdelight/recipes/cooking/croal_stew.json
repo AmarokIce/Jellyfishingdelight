@@ -4,16 +4,16 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "jellyfishing:coral_plant"
+      "tag": "jellyfishingdelight:coral_plant"
     },
     {
-      "item": "jellyfishing:tube_plant"
+      "tag": "jellyfishingdelight:tube_plant"
     },
     {
-      "item": "jellyfishing:algae_block"
+      "tag": "jellyfishingdelight:algae"
     },
     {
-      "item": "jellyfishingdelight:choped_tube_plant"
+      "tag": "jellyfishingdelight:tube_plant"
     }
   ],
   "container": {

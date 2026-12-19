@@ -3,13 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "jellyfishing:pineapple"
+      "item": "jellyfishingdelight:pineapple_slices"
+    },
+    {
+      "item": "jellyfishingdelight:pineapple_slices"
     },
     {
       "item": "minecraft:stick"
-    },
-    {
-      "tag": "forge:tools/knives"
     }
   ],
   "result": {

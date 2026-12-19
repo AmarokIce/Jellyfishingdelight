@@ -10,14 +10,11 @@ import net.minecraft.world.level.Level;
 
 public final class ItemDeepasta extends Item {
   public ItemDeepasta() {
-    super(
-        new Properties()
-            .food(new FoodProperties.Builder().nutrition(4).saturationMod(0.2f).build()));
+    super(new Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.2f).build()));
   }
 
   @Override
-  public ItemStack finishUsingItem(
-      final ItemStack stack, final Level level, final LivingEntity livingEntity) {
+  public ItemStack finishUsingItem(final ItemStack stack, final Level level, final LivingEntity livingEntity) {
     if (level.isClientSide()) {
       return super.finishUsingItem(stack, level, livingEntity);
     }

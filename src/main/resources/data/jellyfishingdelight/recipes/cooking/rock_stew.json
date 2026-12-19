@@ -7,13 +7,13 @@
       "item": "jellyfishingdelight:deepasta"
     },
     {
-      "item": "jellyfishing:lantern_plant"
+      "tag": "jellyfishingdelight:lantern_plant"
     },
     {
       "item": "jellyfishing:deep_sand"
     },
     {
-      "item": "jellyfishingdelight:choped_lantern_plant"
+      "tag": "jellyfishingdelight:lantern_plant"
     }
   ],
   "container": {

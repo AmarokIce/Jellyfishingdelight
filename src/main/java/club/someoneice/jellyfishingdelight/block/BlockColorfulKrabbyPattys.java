@@ -49,8 +49,7 @@ public final class BlockColorfulKrabbyPattys extends Block implements SimpleWate
 
   public BlockColorfulKrabbyPattys() {
     super(Properties.copy(Blocks.CAKE).noOcclusion());
-    this.registerDefaultState(
-        this.defaultBlockState().setValue(COLOR, 6).setValue(WATERLOGGED, false));
+    this.registerDefaultState(this.defaultBlockState().setValue(COLOR, 6).setValue(WATERLOGGED, false));
   }
 
   @Override
@@ -63,8 +62,7 @@ public final class BlockColorfulKrabbyPattys extends Block implements SimpleWate
   }
 
   @Override
-  protected void createBlockStateDefinition(
-      final StateDefinition.Builder<Block, BlockState> pBuilder) {
+  protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> pBuilder) {
     pBuilder.add(COLOR, WATERLOGGED);
   }
 
@@ -83,8 +81,7 @@ public final class BlockColorfulKrabbyPattys extends Block implements SimpleWate
     int color = pState.getValue(COLOR);
     if (color == 0) {
       final ItemStack bowl = new ItemStack(Items.BOWL);
-      final ItemEntity entityBowl =
-          new ItemEntity(pLevel, pPos.getX(), pPos.getY() + 0.5, pPos.getZ(), bowl);
+      final ItemEntity entityBowl = new ItemEntity(pLevel, pPos.getX(), pPos.getY() + 0.5, pPos.getZ(), bowl);
       pLevel.destroyBlock(pPos, false);
       pLevel.addFreshEntity(entityBowl);
       return InteractionResult.SUCCESS;
@@ -114,10 +111,7 @@ public final class BlockColorfulKrabbyPattys extends Block implements SimpleWate
 
   @Override
   public VoxelShape getShape(
-      final BlockState pState,
-      final BlockGetter pLevel,
-      final BlockPos pPos,
-      final CollisionContext pContext) {
+      final BlockState pState, final BlockGetter pLevel, final BlockPos pPos, final CollisionContext pContext) {
     return BOX;
   }
 }

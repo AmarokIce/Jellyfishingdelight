@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "tag": "jellyfishingdelight:lantern_plant"
+    },
+    {
+      "tag": "jellyfishingdelight:lantern_plant"
+    },
+    {
+      "item": "minecraft:kelp"
+    }
+  ],
+  "result": {
+    "item": "jellyfishingdelight:lantern_plant_fries"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "jellyfishing:algae_block"
+    }
+  ],
+  "result": [
+    {
+      "item": "jellyfishingdelight:algae_chips",
+      "count": 10
+    }
+  ],
+  "tool": {
+    "tag": "forge:tools/knives"
+  }
+}

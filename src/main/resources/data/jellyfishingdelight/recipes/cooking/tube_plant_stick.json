@@ -4,7 +4,7 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "jellyfishing:tube_plant"
+      "tag": "jellyfishingdelight:tube_plant"
     }
   ],
   "container": {

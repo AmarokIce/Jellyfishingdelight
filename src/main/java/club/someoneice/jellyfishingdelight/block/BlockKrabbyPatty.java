@@ -46,8 +46,7 @@ public final class BlockKrabbyPatty extends Block implements SimpleWaterloggedBl
 
   public BlockKrabbyPatty(final Supplier<Item> burger, final Supplier<Item> mini_burger) {
     super(Properties.copy(Blocks.CAKE).noOcclusion());
-    this.registerDefaultState(
-        this.defaultBlockState().setValue(WATERLOGGED, false).setValue(BITES, 0));
+    this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false).setValue(BITES, 0));
     this.burger = burger;
     this.mini_burger = mini_burger;
   }
@@ -65,13 +64,11 @@ public final class BlockKrabbyPatty extends Block implements SimpleWaterloggedBl
   public BlockState getStateForPlacement(final BlockPlaceContext pContext) {
     final Level level = pContext.getLevel();
     final FluidState fluid = level.getFluidState(pContext.getClickedPos());
-    return super.getStateForPlacement(pContext)
-        .setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
+    return super.getStateForPlacement(pContext).setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
   }
 
   @Override
-  protected void createBlockStateDefinition(
-      final StateDefinition.Builder<Block, BlockState> pBuilder) {
+  protected void createBlockStateDefinition(final StateDefinition.Builder<Block, BlockState> pBuilder) {
     pBuilder.add(WATERLOGGED, BITES);
   }
 
@@ -130,8 +127,7 @@ public final class BlockKrabbyPatty extends Block implements SimpleWaterloggedBl
       stack = mini_burger.get().getDefaultInstance();
       stack.setCount(4 - bites);
     }
-    final ItemEntity entity =
-        new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
+    final ItemEntity entity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
     entity.setDefaultPickUpDelay();
     level.addFreshEntity(entity);
 
@@ -145,10 +141,7 @@ public final class BlockKrabbyPatty extends Block implements SimpleWaterloggedBl
 
   @Override
   public VoxelShape getShape(
-      final BlockState pState,
-      final BlockGetter pLevel,
-      final BlockPos pPos,
-      final CollisionContext pContext) {
+      final BlockState pState, final BlockGetter pLevel, final BlockPos pPos, final CollisionContext pContext) {
     final var bites = pState.getValue(BITES);
     final var arrayOf = Lists.newArrayList();
     arrayOf.addAll(Arrays.asList(SHAPES).subList(0, 3 - bites));
@@ -162,8 +155,7 @@ public final class BlockKrabbyPatty extends Block implements SimpleWaterloggedBl
   }
 
   @Override
-  public ItemStack getCloneItemStack(
-      final BlockGetter pLevel, final BlockPos pPos, final BlockState pState) {
+  public ItemStack getCloneItemStack(final BlockGetter pLevel, final BlockPos pPos, final BlockState pState) {
     return this.burger.get().getDefaultInstance();
   }
 

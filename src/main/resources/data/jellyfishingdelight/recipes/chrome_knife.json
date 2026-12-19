@@ -1,21 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "group": "fd_cabinet",
-  "key": {
-    "m": {
-      "item": "jellyfishing:chrome_metal"
-    },
-    "s": {
-      "item": "minecraft:stick"
-    }
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "jellyfishing:chrome_metal"
   },
-  "pattern": [
-    "m",
-    "s"
-  ],
+  "base": {
+    "item": "farmersdelight:iron_knife"
+  },
+  "template": {
+    "item": "jellyfishing:grease_upgrade_template"
+  },
   "result": {
     "item": "jellyfishingdelight:chrome_knife"
-  },
-  "show_notification": true
+  }
 }
