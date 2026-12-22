@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "jellyfishingdelight:item/coral_plant_sushi"
+    "layer0": "jellyfishingdelight:item/coral_plant_roll"
   }
 }

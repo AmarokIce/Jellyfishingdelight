@@ -77,6 +77,11 @@ public final class BlockChildrenKrabbyPatty extends Block implements SimpleWater
   }
 
   @Override
+  public FluidState getFluidState(final BlockState state) {
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+  }
+
+  @Override
   public BlockState rotate(final BlockState pState, final Rotation pRot) {
     return pState.setValue(FACING, pRot.rotate(pState.getValue(FACING)));
   }

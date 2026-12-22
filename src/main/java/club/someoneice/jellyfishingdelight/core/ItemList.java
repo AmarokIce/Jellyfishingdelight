@@ -34,6 +34,9 @@ public final class ItemList {
       ITEMS.register("choped_tube_plant", () -> simpleFood(2, 0.1f));
   public static final RegistryObject<Item> CHOPED_LANTERN_PLANT =
       ITEMS.register("choped_lantern_plant", () -> simpleFood(2, 0.1f));
+  public static final RegistryObject<Item> CHOPED_CORAL_PLANT =
+    ITEMS.register("choped_coral_plant", () -> simpleFood(2, 0.1f));
+  public static final RegistryObject<Item> ALGAE_CHIPS = ITEMS.register("algae_chips", () -> simpleFood(2, 0.1f));
   public static final RegistryObject<Item> CHILDREN_KRABBY_PATTY =
       ITEMS.register("children_krabby_patty", () -> simpleFood(18, 2.0f));
   public static final RegistryObject<Item> MINI_KRABBY_PATTY =
@@ -92,7 +95,7 @@ public final class ItemList {
   public static final RegistryObject<Item> RAW_KRABBY_PATTY_PATTY =
       ITEMS.register("raw_krabby_patty_patty", () -> simpleFood(1, 0.2f));
   public static final RegistryObject<Item> KRABBY_PATTY_PATTY =
-      ITEMS.register("krabby_patty_patty", () -> simpleFood(2, 0.6f));
+      ITEMS.register("krabby_patty_patty", () -> simpleFood(5, 0.8f));
   public static final RegistryObject<Item> STINKY_PATTY = ITEMS.register("stinky_patty", ItemStinkyPatty::new);
   public static final RegistryObject<Item> CHUM_BUCKET =
       ITEMS.register(
@@ -112,6 +115,8 @@ public final class ItemList {
   public static final RegistryObject<Item> DEEPASTA = ITEMS.register("deepasta", ItemDeepasta::new);
   public static final RegistryObject<Item> DEEPASTA_WITH_LANTERN_PLANT_CHOP =
       ITEMS.register("deepasta_with_lantern_plant_chop", ItemDeepastadWithLanternPlantChop::new);
+  public static final RegistryObject<Item> LANTERN_PLANT_FRIES =
+    ITEMS.register("lantern_plant_fries", () -> simpleFood(10, 1.2f));
   public static final RegistryObject<Item> CROAL_STEW =
       ITEMS.register(
           "croal_stew",
@@ -134,6 +139,14 @@ public final class ItemList {
                   new MobEffectInstance(MobEffects.DARKNESS, 20 * 30, 0),
                   new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 60 * 3, 0),
                   new MobEffectInstance(ModEffects.NOURISHMENT.get(), 20 * 60 * 5, 0)));
+  public static final RegistryObject<Item> TUBE_PLANT_WRAP =
+    ITEMS.register("tube_plant_wrap", () -> simpleFood(10, 0.8f));
+  public static final RegistryObject<Item> CORAL_PLANT_SUSHI =
+    ITEMS.register("coral_plant_roll", () -> simpleFood(5, 0.6f));
+  public static final RegistryObject<Item> CORAL_ALGAE_PASTA =
+    ITEMS.register("croal_algae_pasta", () -> simpleFood(15, 1.8f));
+  public static final RegistryObject<Item> PINEAPPLE_SLICES =
+    ITEMS.register("pineapple_slices", () -> simpleFood(3, 0.1f));
   public static final RegistryObject<Item> PINEAPPLE_STICK =
       ITEMS.register("pineapple_stick", () -> simpleFood(6, 0.3f, Items.STICK.getDefaultInstance()));
   public static final RegistryObject<Item> PINEAPPLE_SODA =
@@ -150,7 +163,6 @@ public final class ItemList {
           "colorful_krabby_pattys", () -> new BlockItem(BlockList.COLORFUL_KRABBY_PATTYS.get(), new Item.Properties()));
   public static final RegistryObject<Item> GRILL =
       ITEMS.register("grill", () -> new BlockItem(BlockList.GRILL.get(), new Item.Properties()));
-
   public static final RegistryObject<Item> PUDDING =
       ITEMS.register(
           "jelly_pudding", () -> simpleFood(6, 1.2f, new MobEffectInstance(MobEffects.REGENERATION, 20 * 20)));
@@ -222,25 +234,11 @@ public final class ItemList {
                   new MobEffectInstance(MobEffects.BLINDNESS, 20 * 3)));
   public static final RegistryObject<Item> FISH_TANK = ITEMS.register("fish_tank", ItemFishTank::new);
   public static final RegistryObject<Item> FISH_TANK_SPONGE =
-      ITEMS.register("fish_tank_sponge", () -> new ItemFishTank(BlockFishTank.TankType.SPONGE));
-  public static final RegistryObject<Item> FISH_TANK_PLANK =
-      ITEMS.register("fish_tank_plank", () -> new ItemFishTank(BlockFishTank.TankType.PLANK));
+      ITEMS.register("fish_tank_sponge", () -> new ItemFishTank(BlockFishTank.TankType.BAMBOO));
+  public static final RegistryObject<Item> FISH_TANK_WOODEN =
+      ITEMS.register("fish_tank_wooden", () -> new ItemFishTank(BlockFishTank.TankType.WOODEN));
   public static final RegistryObject<Item> FISH_TANK_COPPER =
       ITEMS.register("fish_tank_copper", () -> new ItemFishTank(BlockFishTank.TankType.COPPER));
-
-  public static final RegistryObject<Item> CHOPED_CORAL_PLANT =
-      ITEMS.register("choped_coral_plant", () -> simpleFood(2, 0.1f));
-  public static final RegistryObject<Item> CORAL_PLANT_SUSHI =
-      ITEMS.register("coral_plant_sushi", () -> simpleFood(5, 0.6f));
-  public static final RegistryObject<Item> TUBE_PLANT_WRAP =
-      ITEMS.register("tube_plant_wrap", () -> simpleFood(10, 0.8f));
-  public static final RegistryObject<Item> LANTERN_PLANT_FRIES =
-      ITEMS.register("lantern_plant_fries", () -> simpleFood(10, 1.2f));
-  public static final RegistryObject<Item> ALGAE_CHIPS = ITEMS.register("algae_chips", () -> simpleFood(2, 0.1f));
-  public static final RegistryObject<Item> CORAL_ALGAE_PASTA =
-      ITEMS.register("croal_algae_pasta", () -> simpleFood(15, 1.8f));
-  public static final RegistryObject<Item> PINEAPPLE_SLICES =
-      ITEMS.register("pineapple_slices", () -> simpleFood(3, 0.1f));
 
   /* Tool Methods */
 

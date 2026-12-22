@@ -48,9 +48,18 @@
   "item.jellyfishingdelight.cyan_squid_popsicle": "Cyan Squid Popsicle",
   "item.jellyfishingdelight.pink_starfish_popsicle": "Pink Starfish Popsicle",
   "item.jellyfishingdelight.ink_drink": "Ink Drink",
-  "block.jellyfishingdelight.fish_tank": "Fish Tank"
+  "item.jellyfishingdelight.fish_tank": "Fish Tank",
+  "item.jellyfishingdelight.fish_tank_sponge": "Bamboo Fish Tank",
+  "item.jellyfishingdelight.fish_tank_wooden": "Wooden Fish Tank",
+  "item.jellyfishingdelight.fish_tank_copper": "Copper Fish Tank",
+  "item.jellyfishingdelight.choped_coral_plant": "Chopped Coral Plant",
+  "item.jellyfishingdelight.coral_plant_roll": "Coral Plant Sushi",
+  "item.jellyfishingdelight.tube_plant_wrap": "Tube Plant Wrap",
+  "item.jellyfishingdelight.lantern_plant_fries": "Lantern Plant Fries",
+  "item.jellyfishingdelight.pineapple_slices": "Pineapple Slices",
+  "item.jellyfishingdelight.algae_chips": "Algae Chips",
+  "item.jellyfishingdelight.croal_algae_pasta": "Coral Algae Pasta"
 }
-
 
 
 

@@ -1,11 +1,11 @@
 {
   "item_group.jellyfishingdelight": "抓水母乐事",
-  "item.jellyfishingdelight.lantern_plant_stick": "灯笼植物串",
-  "item.jellyfishingdelight.coral_plant_stick": "珊瑚植物串",
+  "item.jellyfishingdelight.lantern_plant_stick": "霓虹海葵串",
+  "item.jellyfishingdelight.coral_plant_stick": "海葵串",
   "item.jellyfishingdelight.tube_plant_stick": "管状植物串",
   "item.jellyfishingdelight.choped_seanut": "烤花生碎",
   "item.jellyfishingdelight.choped_tube_plant": "管状植物碎",
-  "item.jellyfishingdelight.choped_lantern_plant": "灯笼植物碎",
+  "item.jellyfishingdelight.choped_lantern_plant": "霓虹海葵碎",
   "item.jellyfishingdelight.mini_krabby_patty": "迷你蟹黄堡",
   "item.jellyfishingdelight.jelly_krabby_patty": "水母酱蟹黄堡",
   "item.jellyfishingdelight.blue_jelly_krabby_patty": "蓝色水母酱蟹黄堡",
@@ -18,11 +18,11 @@
   "item.jellyfishingdelight.purple_krabby_patty": "缤纷蟹黄堡-紫",
   "item.jellyfishingdelight.raw_krabby_patty_patty": "生蟹黄堡肉饼",
   "item.jellyfishingdelight.krabby_patty_patty": "煎蟹黄堡肉饼",
-  "item.jellyfishingdelight.stinky_patty": "臭肉饼",
+  "item.jellyfishingdelight.stinky_patty": "腐臭肉饼",
   "item.jellyfishingdelight.chum_bucket": "桶装海霸糊",
   "item.jellyfishingdelight.chumstick": "海霸棒",
   "item.jellyfishingdelight.deepasta": "深海意面",
-  "item.jellyfishingdelight.deepasta_with_lantern_plant_chop": "灯笼植物拌面",
+  "item.jellyfishingdelight.deepasta_with_lantern_plant_chop": "霓虹海葵拌面",
   "item.jellyfishingdelight.croal_stew": "水母田炖菜",
   "item.jellyfishingdelight.rock_stew": "石头滩炖菜",
   "item.jellyfishingdelight.pineapple_stick": "菠萝串",
@@ -48,18 +48,15 @@
   "item.jellyfishingdelight.cyan_squid_popsicle": "青色鱿鱼棒冰",
   "item.jellyfishingdelight.pink_starfish_popsicle": "粉色海星棒冰",
   "item.jellyfishingdelight.ink_drink": "墨汁饮料",
-  "block.jellyfishingdelight.fish_tank": "鱼缸"
+  "item.jellyfishingdelight.fish_tank": "鱼缸",
+  "item.jellyfishingdelight.fish_tank_sponge": "竹鱼缸",
+  "item.jellyfishingdelight.fish_tank_wooden": "木鱼缸",
+  "item.jellyfishingdelight.fish_tank_copper": "铜鱼缸",
+  "item.jellyfishingdelight.choped_coral_plant": "海葵切片",
+  "item.jellyfishingdelight.coral_plant_roll": "海葵寿司",
+  "item.jellyfishingdelight.tube_plant_wrap": "珊瑚植物卷饼",
+  "item.jellyfishingdelight.lantern_plant_fries": "霓虹海葵粗薯",
+  "item.jellyfishingdelight.pineapple_slices": "菠萝切片",
+  "item.jellyfishingdelight.algae_chips": "海藻脆片",
+  "item.jellyfishingdelight.croal_algae_pasta": "珊瑚海藻意面"
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

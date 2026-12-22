@@ -10,9 +10,12 @@
       "tag": "jellyfishingdelight:lantern_plant"
     },
     {
-      "item": "minecraft:kelp"
+      "item": "farmersdelight:wheat_dough"
     }
   ],
+  "container": {
+    "item": "minecraft:dried_kelp"
+  },
   "result": {
     "item": "jellyfishingdelight:lantern_plant_fries"
   }

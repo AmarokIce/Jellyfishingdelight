@@ -32,8 +32,10 @@ import org.jetbrains.annotations.Nullable;
 public final class TileGrill extends BlockEntity {
   public static final Set<TileGrill> GRILLS = Sets.newHashSet();
   public final ItemStackHandler container = new ItemStackHandler(6);
+
   @OnlyIn(Dist.CLIENT)
   public final float[] animationTick = new float[6];
+
   private final CampfireCookingRecipe[] recipes = new CampfireCookingRecipe[6];
   private final int[] cookingTimes = new int[6];
   private boolean canCooking = true;

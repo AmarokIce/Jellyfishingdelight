@@ -13,7 +13,7 @@ public final class ItemFishTank extends BlockItem {
 
   public ItemFishTank() {
     super(BlockList.FISH_TANK.get(), new Properties());
-    this.type = BlockFishTank.TankType.COMMON;
+    this.type = BlockFishTank.TankType.IRON;
   }
 
   public ItemFishTank(final BlockFishTank.TankType type) {
@@ -37,5 +37,10 @@ public final class ItemFishTank extends BlockItem {
   @Override
   protected boolean placeBlock(final BlockPlaceContext pContext, final BlockState pState) {
     return super.placeBlock(pContext, pState.setValue(BlockFishTank.TANK_TYPE, this.type));
+  }
+
+  @Override
+  public String getDescriptionId() {
+    return this.getOrCreateDescriptionId();
   }
 }

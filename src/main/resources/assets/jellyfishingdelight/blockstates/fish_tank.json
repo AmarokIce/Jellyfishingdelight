@@ -1,47 +1,47 @@
 {
   "variants": {
-    "facing=east,tank_type=common,left=false": {
+    "facing=east,tank_type=iron,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_right",
       "y": 90
     },
-    "facing=north,tank_type=common,left=false": {
+    "facing=north,tank_type=iron,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_right"
     },
-    "facing=south,tank_type=common,left=false": {
+    "facing=south,tank_type=iron,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_right",
       "y": 180
     },
-    "facing=west,tank_type=common,left=false": {
+    "facing=west,tank_type=iron,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_right",
       "y": 270
     },
-    "facing=east,tank_type=sponge,left=false": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_right",
+    "facing=east,tank_type=bamboo,left=false": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_right",
       "y": 90
     },
-    "facing=north,tank_type=sponge,left=false": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_right"
+    "facing=north,tank_type=bamboo,left=false": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_right"
     },
-    "facing=south,tank_type=sponge,left=false": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_right",
+    "facing=south,tank_type=bamboo,left=false": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_right",
       "y": 180
     },
-    "facing=west,tank_type=sponge,left=false": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_right",
+    "facing=west,tank_type=bamboo,left=false": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_right",
       "y": 270
     },
-    "facing=east,tank_type=plank,left=false": {
+    "facing=east,tank_type=wooden,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_right",
       "y": 90
     },
-    "facing=north,tank_type=plank,left=false": {
+    "facing=north,tank_type=wooden,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_right"
     },
-    "facing=south,tank_type=plank,left=false": {
+    "facing=south,tank_type=wooden,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_right",
       "y": 180
     },
-    "facing=west,tank_type=plank,left=false": {
+    "facing=west,tank_type=wooden,left=false": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_right",
       "y": 270
     },
@@ -60,48 +60,48 @@
       "model": "jellyfishingdelight:block/fish_tank_copper_right",
       "y": 270
     },
-    "facing=east,tank_type=common,left=true": {
+    "facing=east,tank_type=iron,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_left",
       "y": 90
     },
-    "facing=north,tank_type=common,left=true": {
+    "facing=north,tank_type=iron,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_left"
     },
-    "facing=south,tank_type=common,left=true": {
+    "facing=south,tank_type=iron,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_left",
       "y": 180
     },
-    "facing=west,tank_type=common,left=true": {
+    "facing=west,tank_type=iron,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_left",
       "y": 270
     },
-    "facing=east,tank_type=sponge,left=true": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_left",
+    "facing=east,tank_type=bamboo,left=true": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_left",
       "y": 90
     },
-    "facing=north,tank_type=sponge,left=true": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_left"
+    "facing=north,tank_type=bamboo,left=true": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_left"
     },
-    "facing=south,tank_type=sponge,left=true": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_left",
+    "facing=south,tank_type=bamboo,left=true": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_left",
       "y": 180
     },
-    "facing=west,tank_type=sponge,left=true": {
-      "model": "jellyfishingdelight:block/fish_tank_sponge_left",
+    "facing=west,tank_type=bamboo,left=true": {
+      "model": "jellyfishingdelight:block/fish_tank_bamboo_left",
       "y": 270
     },
-    "facing=east,tank_type=plank,left=true": {
+    "facing=east,tank_type=wooden,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_left",
       "y": 90
     },
-    "facing=north,tank_type=plank,left=true": {
+    "facing=north,tank_type=wooden,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_left"
     },
-    "facing=south,tank_type=plank,left=true": {
+    "facing=south,tank_type=wooden,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_left",
       "y": 180
     },
-    "facing=west,tank_type=plank,left=true": {
+    "facing=west,tank_type=wooden,left=true": {
       "model": "jellyfishingdelight:block/fish_tank_wooden_left",
       "y": 270
     },
